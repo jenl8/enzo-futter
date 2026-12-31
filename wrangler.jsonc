@@ -2,6 +2,7 @@
   "name": "enzo-futter",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true, // Adresse enzo-futter.….workers.dev einschalten
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   // Zugangsdaten gehören NICHT hierher, sondern als Secrets ins Cloudflare-Dashboard:
   // ANTHROPIC_API_KEY und ZUGANGSCODE
