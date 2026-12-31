@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Enzo Futter-Ampel</title>
+<meta name="claude:search" content="Mobile Futter-Ampel für Enzo: Lebensmittel oder Zutatenliste eintippen oder fotografieren und sofort sehen, ob es grün, gelb oder rot ist. Nährstoffe zeigen Mängel statt Unverträglichkeiten. Ein farbiges Feld mit einem Comic-Hund, der von glücklich bis vergiftet schaut, zeigt das Urteil, darunter jede erkannte Zutat. Eine Seite zeigt grüne Lebensmittel mit ihren Nährstoffmengen gegen Mängel. Dazu die durchsuchbare Liste aller Testergebnisse. Unverträglichkeits-Checker, Allergie-Scanner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css"></head><body>
+<main id="pruefen">
+<section id="feld" aria-live="polite"><div class="wrap"><div class="t"><h1 id="titel">Verträgt Enzo das?</h1><p id="grund">Eintippen oder fotografieren.</p></div>
+<div id="enzo" aria-hidden="true"><img src="enzo-gluecklich.webp" width="660" height="725" alt="" data-z="gluecklich"><img src="enzo-verstimmt.webp" width="660" height="725" alt="" data-z="verstimmt" hidden><img src="enzo-unwohl.webp" width="660" height="725" alt="" data-z="unwohl" hidden><img src="enzo-vergiftet.webp" width="660" height="725" alt="" data-z="vergiftet" hidden></div></div></section>
+<div class="wrap ein">
+<div class="foto" id="foto"><label class="b p"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotografieren<input type="file" id="kamera" accept="image/*" capture="environment"></label>
+<label class="b"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg>Bild wählen<input type="file" id="galerie" accept="image/*"></label></div>
+<label class="l" for="text">Lebensmittel oder Zutatenliste</label>
+<textarea id="text" placeholder="z. B. Banane oder Lachs, Kartoffel, Karotte …" autocapitalize="sentences" spellcheck="false"></textarea>
+<div class="zeile"><button class="c" id="ki" hidden>Offenes von Claude zuordnen lassen</button><button class="c" id="leeren" hidden>Leeren</button></div>
+<p class="info" id="tipp">Bei Zutatenlisten nah ran, nur die Liste im Bild. Fotos wertet Claude aus.</p>
+<img id="bild" alt="Ausgewertetes Foto" hidden><p id="status" role="status"></p><button class="c" id="stopp" hidden>Abbrechen</button>
+</div>
+<div class="wrap erg"><div id="zuletzt"></div><ul id="items"></ul>
+<p class="info">Farben: Test Dez. 2026. Nur wo dieser fehlt, zählt der ältere Test. „Giftig“ ist eine Ergänzung für Hunde und steht nicht im Befund. Der Befund ist keine medizinische Diagnose. Fotoerkennung kann sich irren. Bei Beschwerden zum Tierarzt.</p></div>
+</main>
+<main id="liste" hidden><div class="wrap"><h1>Alle Testergebnisse</h1><label class="l" for="suche">Suchen</label><input id="suche" type="search" placeholder="Produkt oder Kategorie"><div class="zeile" id="filter"></div><p class="info" id="zahl"></p><div id="tab"></div></div></main>
+<main id="naehrstoffe" hidden><div class="wrap"><h1>Grüne Quellen gegen Mängel</h1><p>Nur Lebensmittel, die im Test 2026 grün sind. Wähle einen Nährstoff.</p>
+<div class="zeile" id="nwahl"></div>
+<h2 class="kat" id="ntitel"></h2><p class="info" id="nnotiz"></p>
+<div class="zeile"><button class="c" id="jeportion">Je Beispielmenge</button><button class="c" id="je100">Je 100 g</button></div>
+<ul id="nliste"></ul><button class="c" id="nmehr"></button>
+<h2 class="kat">Liefern mehreres auf einmal</h2><p class="info">Lebensmittel, die bei den meisten Mängeln zu den acht besten Quellen gehören, je Beispielmenge.</p><ul id="nviel"></ul>
+<h2 class="kat">So sind die Zahlen entstanden</h2>
+<p class="info">Quellen: USDA National Nutrient Database SR28 (2015), Ciqual 2025 (Anses, Frankreich), Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, 2025, CC BY 4.0). Angezeigt wird der mittlere Wert der verfügbaren Quellen, dahinter die Spanne. Die Datenbanken übernehmen teilweise Werte voneinander, gleiche Zahlen sind also nicht immer unabhängige Messungen. Echte Gehalte schwanken nach Sorte, Herkunft und Zubereitung. Die Werte gelten für den genannten Zustand, Kochen senkt vor allem Folsäure und Vitamin B5.</p>
+<p class="info">Die Beispielmengen dienen nur dem Vergleich: Fleisch und Fisch 100 g, Leber 20 g, Gemüse und Milchprodukte 50 g, Obst 30 g, Hülsenfrüchte und Getreide 20 g trocken, Käse 10 g, Samen, Öle und Butter 5 g, frische Kräuter 2 g. Sie sind keine Fütterungsempfehlung.</p>
+<p class="info">Nicht aufgenommen: Oregano, Majoran und Lorbeer (laut ASPCA für Hunde giftig, meist Magen-Darm-Reizung), Seealgenmehl (sehr viel Jod), Aubergine und Paprika (2026 nicht getestet) sowie grüne Einträge ohne brauchbare Nährwerte, etwa Zebra, Blättermagen, Soldatenfliege oder Birkenblatt.</p>
+<p class="info">Der Befund ist keine medizinische Diagnose. Lass einen Mangel vor einer größeren Futterumstellung oder vor Präparaten beim Tierarzt prüfen.</p></div></main>
+<nav><button data-tab="pruefen" aria-current="page">Prüfen</button><button data-tab="naehrstoffe">Nährstoffe</button><button data-tab="liste">Liste</button></nav>
+<script src="data.js"></script><script src="matcher.js"></script><script src="naehrwerte.js"></script><script src="naehrstoffe.js"></script><script src="app.js"></script></body></html>

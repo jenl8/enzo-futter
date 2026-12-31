@@ -1,0 +1,50 @@
+@charset "utf-8";
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16141f);--ink:light-dark(#1d1b2e,#f2f0fa);--soft:light-dark(#f1f0f6,#242132);--mute:light-dark(#5c5871,#b3aec9);--line:light-dark(#dcd9e6,#3a364c);
+--rot:#c4202e;--gelb:#ffca2b;--gruen:#1c8148;--offen:#575070;--start:#1f5fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:84px;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(34px,10vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:20px;font-weight:800;line-height:1.2}
+button,input,textarea,label.b{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--start);outline-offset:2px}
+.wrap{max-width:720px;margin:auto;padding-inline:20px}
+#feld{background:var(--start);color:#fff}
+#feld .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,41vw,250px);gap:10px;align-items:end;padding-top:28px;min-height:250px}
+#feld .t{align-self:center;padding-bottom:22px}#feld p{margin-top:10px;font-weight:500;overflow-wrap:anywhere}
+#feld h1{font-size:clamp(30px,8.9vw,52px)}#enzo{align-self:end}#enzo img{display:block;width:100%;height:auto}
+#feld.rot,#feld.gift{background:var(--rot)}#feld.gelb,#feld.gelboffen{background:var(--gelb);color:#1d1b2e}#feld.grün{background:var(--gruen)}#feld.offen,#feld.unbekannt{background:var(--offen)}
+.ein{padding-block:20px 8px}
+.foto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border:0;border-radius:14px;background:var(--soft);font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.b.p{background:var(--ink);color:var(--bg)}
+.b svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b:focus-within{outline:3px solid var(--start);outline-offset:2px}
+.b input{position:absolute;opacity:0;width:1px;height:1px}
+label.l{display:block;font-weight:700;margin-bottom:6px}
+textarea,#suche{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;display:block}
+textarea{min-height:92px;resize:vertical}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.c{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;cursor:pointer}
+.c[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info{color:var(--mute);font-size:14px}.info:not(:empty){margin-top:10px}
+#status{font-weight:600;margin-top:14px}
+#bild{display:block;max-width:100%;max-height:220px;border-radius:14px;margin-top:14px}
+.erg{padding-block:16px}
+.i{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.i b{font-weight:700;overflow-wrap:anywhere}.i small{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.m{border-radius:8px;padding:4px 0;text-align:center;font-weight:800;font-size:14px;color:#fff;background:var(--offen)}
+.m.rot{background:var(--rot)}.m.gelb{background:var(--gelb);color:#1d1b2e}.m.grün{background:var(--gruen)}
+.m.mangel{background:var(--start)}.m.kein{background:var(--soft);color:var(--ink);font-size:13px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.q .z{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.q b{font-weight:700}.q .z span{font-weight:800;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--soft);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gruen);border-radius:5px}
+.q small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}.q small.w{color:var(--ink);font-weight:600}
+#nmehr{margin-top:14px}
+.kat{padding-top:26px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:240px;min-height:60px;background:none;border:0;border-top:4px solid transparent;font-weight:700;cursor:pointer;color:var(--mute)}
+nav button[aria-current=page]{color:var(--ink);border-top-color:var(--ink)}
+#liste .wrap,#naehrstoffe .wrap{padding-top:26px}#liste h1,#naehrstoffe h1{font-size:34px;margin-bottom:16px}
