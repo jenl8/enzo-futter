@@ -1,6 +1,6 @@
 // node test.js
 const fs = require("fs"), vm = require("vm");
-const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + "/data.js") + "\n" + fs.readFileSync(__dirname + "/matcher.js") + fs.readFileSync(__dirname + "/naehrwerte.js") + "\n" + fs.readFileSync(__dirname + "/naehrstoffe.js") + ";this.NW=NAEHRWERTE;this.MA=MAENGEL;this.QU=quellen;this.VI=vielseitig;this.HI=HINWEIS;this.EH=EINHEIT;this.A=analysiere;this.U=urteil;this.E=EINTRAEGE;this.V=vorschlaege;this.ALIAS=ALIAS;this.N=nachName;this.WORT=WORT;this.VW=VERWANDT;this.SA=SAMMEL", c);
+const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + "/public/data.js") + "\n" + fs.readFileSync(__dirname + "/public/matcher.js") + fs.readFileSync(__dirname + "/public/naehrwerte.js") + "\n" + fs.readFileSync(__dirname + "/public/naehrstoffe.js") + ";this.NW=NAEHRWERTE;this.MA=MAENGEL;this.QU=quellen;this.VI=vielseitig;this.HI=HINWEIS;this.EH=EINHEIT;this.A=analysiere;this.U=urteil;this.E=EINTRAEGE;this.V=vorschlaege;this.ALIAS=ALIAS;this.N=nachName;this.WORT=WORT;this.VW=VERWANDT;this.SA=SAMMEL", c);
 const show = s => c.A(s).map(i => i.ids.length ? i.ids.map(x => c.E[x].name).join("&") : (i.vage ? "~" : "?") + i.text).join("|");
 let bad = 0;
 const T = (s, u, w) => { const g = show(s), v = c.U(c.A(s)); if (v !== u || (w !== undefined && g !== w)) { bad++; console.log("FEHLER", JSON.stringify(s), "->", v, g, "erwartet", u, w ?? ""); } };

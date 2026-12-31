@@ -1,4 +1,4 @@
-"""Erzeugt data.js: python3 build_data.py Enzo_Allergie.xlsx befund.pdf  (braucht pdftotext)
+"""Erzeugt data.js: python3 scripts/build_data.py Enzo_Allergie.xlsx befund.pdf  (braucht pdftotext)
 Der PDF-Befund (Test 14.12.2026) liefert die Messwerte 0-10 und ist maßgeblich, die Excel den älteren Test."""
 import json, re, subprocess, sys, openpyxl
 FIX = {"Quiona": "Quinoa", "Kängeru": "Känguru", "Mehlkäfer / Mehlwurf": "Mehlkäfer / Mehlwurm",
@@ -21,7 +21,7 @@ for kat, name, alt, neu in openpyxl.load_workbook(sys.argv[1]).active.iter_rows(
     if bool(p) != bool(neu): sys.exit(f"nur in einer Quelle: {name}")
     if p and farbe(p[1]) != neu: print("Excel weicht vom Befund ab:", name, neu, "->", p); neu = farbe(p[1])
     rows.append([kat.strip(), name, neu, alt, *(p or (None, ""))])
-with open("data.js", "w") as f:
+with open("public/data.js", "w") as f:
     f.write("// Erzeugt mit build_data.py. Spalten: Kategorie, Produkt, Test Dez. 2026, älterer Test, Messwert 0-10, Befundtext\nconst LISTE = [\n")
     f.write(",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n];\n")
 print(len(rows))

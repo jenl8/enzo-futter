@@ -1,5 +1,5 @@
 """Erzeugt naehrwerte.js aus drei Nährwertdatenbanken.
-python3 build_naehrwerte.py <sr_legacy/data> <ciqual_2025_complete.json> <waistline_bls_de.json>
+python3 scripts/build_naehrwerte.py <sr_legacy/data> <ciqual_2025_complete.json> <waistline_bls_de.json>
 USDA SR28 (NUT_DATA.txt), Ciqual 2025 (Anses), BLS 4.0 (Max Rubner-Institut)."""
 import json, re, statistics as st, sys
 # Name in der Testliste: (Gruppe, Zustand, USDA, Ciqual, BLS)
@@ -63,7 +63,7 @@ def main():
             if w: out.setdefault(food, {})[n] = [rund(st.median(w.values())), rund(min(w.values())), rund(max(w.values())), "".join(w)]
     for food, (m, a, b) in CARNITIN.items(): out[food]["L-Carnitin"] = [m, a, b, "L"]
     einheiten = {n: v[0] for n, v in N.items()} | {"L-Carnitin": "mg"}
-    with open("naehrwerte.js", "w") as fh:
+    with open("public/naehrwerte.js", "w") as fh:
         fh.write("// Erzeugt mit build_naehrwerte.py. Je 100 g: [Median der Quellen, kleinster, größter Wert, Quellen]\n// Quellen: U=USDA SR28, C=Ciqual 2025, B=BLS 4.0, L=Fachliteratur\n")
         fh.write("const EINHEIT = " + json.dumps(einheiten, ensure_ascii=False) + ";\nconst NAEHRWERTE = {\n")
         fh.write(",\n".join(json.dumps(k, ensure_ascii=False) + ": " + json.dumps({"gruppe": Z[k][0], "zustand": Z[k][1], "werte": v}, ensure_ascii=False) for k, v in out.items()) + "\n};\n")

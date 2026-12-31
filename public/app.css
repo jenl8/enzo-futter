@@ -24,7 +24,7 @@ button,input,textarea,label.b{font:inherit;color:inherit}
 .b:focus-within{outline:3px solid var(--start);outline-offset:2px}
 .b input{position:absolute;opacity:0;width:1px;height:1px}
 label.l{display:block;font-weight:700;margin-bottom:6px}
-textarea,#suche{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;display:block}
+textarea,#suche,#zugang{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;display:block}
 textarea{min-height:92px;resize:vertical}
 .zeile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .c{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;cursor:pointer}
@@ -43,6 +43,7 @@ textarea{min-height:92px;resize:vertical}
 .bar{height:10px;border-radius:5px;background:var(--soft);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gruen);border-radius:5px}
 .q small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}.q small.w{color:var(--ink);font-weight:600}
 #nmehr{margin-top:14px}
+#zugangsform{margin-top:14px}#zugangsform .zeile{margin-top:0;flex-wrap:nowrap}
 .kat{padding-top:26px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
 nav button{flex:1;max-width:240px;min-height:60px;background:none;border:0;border-top:4px solid transparent;font-weight:700;cursor:pointer;color:var(--mute)}

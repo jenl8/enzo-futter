@@ -14,8 +14,9 @@
 <label class="l" for="text">Lebensmittel oder Zutatenliste</label>
 <textarea id="text" placeholder="z. B. Banane oder Lachs, Kartoffel, Karotte …" autocapitalize="sentences" spellcheck="false"></textarea>
 <div class="zeile"><button class="c" id="ki" hidden>Offenes von Claude zuordnen lassen</button><button class="c" id="leeren" hidden>Leeren</button></div>
-<p class="info" id="tipp">Bei Zutatenlisten nah ran, nur die Liste im Bild. Fotos wertet Claude aus.</p>
+<p class="info" id="tipp">Bei Zutatenlisten nah ran, nur die Liste im Bild. Fotos gehen zur Auswertung an Claude (Anthropic).</p>
 <img id="bild" alt="Ausgewertetes Foto" hidden><p id="status" role="status"></p><button class="c" id="stopp" hidden>Abbrechen</button>
+<form id="zugangsform" hidden><label class="l" for="zugang">Zugangscode</label><div class="zeile"><input id="zugang" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="b p">Weiter</button></div></form>
 </div>
 <div class="wrap erg"><div id="zuletzt"></div><ul id="items"></ul>
 <p class="info">Farben: Test Dez. 2026. Nur wo dieser fehlt, zählt der ältere Test. „Giftig“ ist eine Ergänzung für Hunde und steht nicht im Befund. Der Befund ist keine medizinische Diagnose. Fotoerkennung kann sich irren. Bei Beschwerden zum Tierarzt.</p></div>
@@ -33,4 +34,4 @@
 <p class="info">Nicht aufgenommen: Oregano, Majoran und Lorbeer (laut ASPCA für Hunde giftig, meist Magen-Darm-Reizung), Seealgenmehl (sehr viel Jod), Aubergine und Paprika (2026 nicht getestet) sowie grüne Einträge ohne brauchbare Nährwerte, etwa Zebra, Blättermagen, Soldatenfliege oder Birkenblatt.</p>
 <p class="info">Der Befund ist keine medizinische Diagnose. Lass einen Mangel vor einer größeren Futterumstellung oder vor Präparaten beim Tierarzt prüfen.</p></div></main>
 <nav><button data-tab="pruefen" aria-current="page">Prüfen</button><button data-tab="naehrstoffe">Nährstoffe</button><button data-tab="liste">Liste</button></nav>
-<script src="data.js"></script><script src="matcher.js"></script><script src="naehrwerte.js"></script><script src="naehrstoffe.js"></script><script src="app.js"></script></body></html>
+<script src="data.js"></script><script src="matcher.js"></script><script src="naehrwerte.js"></script><script src="naehrstoffe.js"></script><script src="auftrag.js"></script><script src="app.js"></script></body></html>

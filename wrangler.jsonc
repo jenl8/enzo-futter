@@ -1,0 +1,15 @@
+{
+  "name": "enzo-futter",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Zugangsdaten gehören NICHT hierher, sondern als Secrets ins Cloudflare-Dashboard:
+  // ANTHROPIC_API_KEY und ZUGANGSCODE
+  "vars": {
+    "MODELL": "claude-opus-5-6",
+    "TAGESLIMIT": "30"
+  },
+  "durable_objects": { "bindings": [{ "name": "ZAEHLER", "class_name": "Zaehler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Zaehler"] }],
+  "observability": { "enabled": true }
+}
