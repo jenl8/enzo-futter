@@ -31,6 +31,7 @@ function eintragZeile(e, i) {
   else if (e.alt && e.alt !== e.neu) info.push("Älterer Test: " + e.alt);
   if (i) {
     if (i.text && kurz(i.text) !== kurz(e.name)) info.push("Erkannt aus: " + i.text);
+    if (i.anteil) info.push(`Anteil ${zahl(i.anteil)} %`);
     if (i.spur) info.push("Nur als mögliche Spur angegeben");
     if (i.vermutet) info.push("Vermutlich enthalten, nicht sicher erkennbar");
     const h = hinweis(e.id); if (h) info.push(`Verwandter Eintrag ${h.name}: ${h.farbe}`);
@@ -46,9 +47,14 @@ function offenZeile(i) {
 }
 
 function zeige() {
-  const text = $("text").value, items = foto ? foto.items : analysiere(text), u = urteil(items);
-  const alle = [...new Map(items.flatMap(i => i.ids.map(id => [id, { e: EINTRAEGE[id], i }]))).values()];
-  const offen = items.filter(i => !i.ids.length), futter = alle.filter(x => !x.e.naehr), namen = f => futter.filter(x => f(x.e)).map(x => x.e.name).join(", ");
+  const text = $("text").value, items = foto ? foto.items : zutaten(text), u = urteil(items);
+  const je = new Map();
+  for (const i of items) for (const id of i.ids) {
+    const da = je.get(id);
+    if (!da) je.set(id, { e: EINTRAEGE[id], i: { ...i } }); else if (i.anteil != null) da.i.anteil = (da.i.anteil || 0) + i.anteil;
+  }
+  const alle = [...je.values()], gw = gewichtet(items);
+  const offen = items.filter(i => !i.ids.length), futter = alle.filter(x => !x.e.naehr), namen = f => futter.filter(x => f(x.e)).sort((a, b) => (b.i.anteil || 0) - (a.i.anteil || 0)).map(x => x.e.name + (x.i.anteil ? ` (${zahl(x.i.anteil)} %)` : "")).join(", ");
   const n = offen.length + (offen.length === 1 ? " Angabe" : " Angaben") + " ungeklärt";
   const mangel = alle.filter(x => x.e.naehr && x.e.farbe !== "grün").map(x => x.e.name).join(", ");
   const [t, g] = {
@@ -65,13 +71,24 @@ function zeige() {
   $("feld").className = u; $("titel").textContent = t; $("grund").textContent = g.length > 150 ? g.slice(0, 147) + "…" : g;
   for (const b of $("enzo").children) b.hidden = b.dataset.z !== (ENZO[u] || "gluecklich");
   const rang = x => x.e.naehr ? (x.e.farbe === "grün" ? 6 : 5) : x.e.gift ? 0 : { rot: 1, gelb: 3, "grün": 4 }[x.e.farbe];
-  $("items").innerHTML = alle.filter(x => rang(x) < 2).sort((a, b) => rang(a) - rang(b)).map(x => eintragZeile(x.e, x.i)).join("") +
-    offen.map(offenZeile).join("") + alle.filter(x => rang(x) > 2).sort((a, b) => rang(a) - rang(b)).map(x => eintragZeile(x.e, x.i)).join("");
+  zeigeGewicht(gw);
+  const ord = (a, b) => rang(a) - rang(b) || (b.i.anteil || 0) - (a.i.anteil || 0);
+  $("items").innerHTML = alle.filter(x => rang(x) < 2).sort(ord).map(x => eintragZeile(x.e, x.i)).join("") +
+    offen.map(offenZeile).join("") + alle.filter(x => rang(x) > 2).sort(ord).map(x => eintragZeile(x.e, x.i)).join("");
   $("ki").hidden = !sample || !!foto || !offen.length || !!ctl;
   $("leeren").hidden = !text && !foto;
   $("tipp").hidden = !!text;
   $("zuletzt").innerHTML = u === "leer" && verlauf.length ? `<h2>Zuletzt geprüft</h2><div class="zeile">${verlauf.map(v => `<button class="c" data-text="${esc(v)}">${esc(v.length > 40 ? v.slice(0, 38) + "…" : v)}</button>`).join("")}</div>` : "";
   if (foto) $("status").textContent = [foto.name && "Erkannt: " + foto.name, foto.hinweis].filter(Boolean).join(". ");
+}
+function zeigeGewicht(g) {
+  $("gewicht").hidden = !g; if (!g) return;
+  const offen = g.ohne.map(x => (x.e?.name || x.i.text) + (x.i.anteil ? ` (${zahl(x.i.anteil)} %)` : x.hoechstens ? ` (vermutlich höchstens ${zahl(x.hoechstens)} %)` : ""));
+  $("gewicht").innerHTML = `<h2>Nach Anteil gewichtet</h2><p class="g">${zahl(Math.round(g.wert * 10) / 10)} von 10</p><p><b>${stufe(g.wert)}</b> im Durchschnitt, berechnet aus ${zahl(Math.round(g.summe * 10) / 10)} % des Produkts</p><ul>` +
+    g.mit.map(x => `<li class="q"><div class="z"><b>${esc(x.e.name)}</b><span>${x.e.wert} von 10</span></div><div class="bar"><i class="${x.e.farbe}" style="width:${x.beitrag}%"></i></div><small>${zahl(x.anteil)} % Anteil, macht ${Math.round(x.beitrag)} % der Belastung aus</small></li>`).join("") + "</ul>" +
+    (offen.length ? `<p class="info">Nicht eingerechnet: ${esc(offen.join(", "))}.</p>` : "") +
+    (g.summe < 50 ? `<p class="info"><b>Weniger als die Hälfte des Produkts ist bekannt, der Wert sagt wenig aus.</b></p>` : "") +
+    `<p class="info">Der Wert vergleicht Futter untereinander. Er ist keine gemessene Wahrscheinlichkeit, und auch kleine Mengen können Beschwerden auslösen. Rot bleibt deshalb rot.</p>`;
 }
 function neuerText(t) { abbrechen(); foto = null; $("text").value = t; $("bild").hidden = true; $("status").textContent = ""; zeige(); }
 function abbrechen() { offeneFrage = null; $("zugangsform").hidden = true; ctl?.abort(); ctl = null; $("stopp").hidden = true; }
@@ -121,14 +138,14 @@ async function frageClaude(text, bild) {
       const t = String(x?.text ?? "").trim(); if (!t) continue;
       // Gegenprobe: der lokale Abgleich ergänzt, was Claude nicht zugeordnet hat
       const lokal = analysiere(t), ids = (Array.isArray(x.ids) ? x.ids : []).filter(i => Number.isInteger(i) && EINTRAEGE[i]);
-      const alle = [...new Set([...ids, ...lokal.flatMap(l => l.ids)])];
-      items.push({ text: t, ids: alle, vage: alle.length ? undefined : lokal.find(l => l.vage)?.vage, vermutet: x.vermutet === true });
+      const alle = mitOrganen([...ids, ...lokal.flatMap(l => l.ids)], t);
+      items.push({ text: t, ids: alle, vage: alle.length ? undefined : lokal.find(l => l.vage)?.vage, vermutet: x.vermutet === true, ...(Number.isFinite(x.anteil) && x.anteil > 0 && x.anteil <= 100 ? { anteil: x.anteil } : {}) });
     }
     if (!items.length) { $("status").textContent = "Kein Lebensmittel erkannt. Bitte näher ran oder eintippen."; return; }
     if (r.vollstaendig !== true) items.push({ text: "Nicht alles erkannt", ids: [], vage: [], grund: "Das Bild oder der Text war nicht vollständig lesbar. Bitte selbst nachsehen." });
     if (items.some(i => i.vermutet)) items.push({ text: "Weitere Zutaten möglich", ids: [], vage: [], grund: "Claude hat Zutaten nur vermutet. Sicher ist erst die Zutatenliste." });
     foto = { items, name: String(r.name ?? "").slice(0, 80), hinweis: String(r.hinweis ?? "").slice(0, 200) };
-    if (bild) $("text").value = items.filter(i => !i.grund).map(i => i.text).join(", ");
+    if (bild) $("text").value = items.filter(i => !i.grund).map(i => i.text + (i.anteil && !/%/.test(i.text) ? ` ${String(i.anteil).replace(".", ",")} %` : "")).join(", ");
     merke($("text").value);
   } catch (e) {
     if (ctl !== c) return;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Enzo Futter-Ampel</title>
-<meta name="claude:search" content="Mobile Futter-Ampel für Enzo: Lebensmittel oder Zutatenliste eintippen oder fotografieren und sofort sehen, ob es grün, gelb oder rot ist. Nährstoffe zeigen Mängel statt Unverträglichkeiten. Ein farbiges Feld mit einem Comic-Hund, der von glücklich bis vergiftet schaut, zeigt das Urteil, darunter jede erkannte Zutat. Eine Seite zeigt grüne Lebensmittel mit ihren Nährstoffmengen gegen Mängel. Dazu die durchsuchbare Liste aller Testergebnisse. Unverträglichkeits-Checker, Allergie-Scanner.">
+<meta name="claude:search" content="Mobile Futter-Ampel für Enzo: Lebensmittel oder Zutatenliste eintippen oder fotografieren und sofort sehen, ob es grün, gelb oder rot ist. Nährstoffe zeigen Mängel statt Unverträglichkeiten. Ein farbiges Feld mit einem Comic-Hund, der von glücklich bis vergiftet schaut, zeigt das Urteil, darunter jede erkannte Zutat, bei Prozentangaben nach Anteil gewichtet. Eine Seite zeigt grüne Lebensmittel mit ihren Nährstoffmengen gegen Mängel. Dazu die durchsuchbare Liste aller Testergebnisse. Unverträglichkeits-Checker, Allergie-Scanner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="app.css"></head><body>
@@ -18,7 +18,7 @@
 <img id="bild" alt="Ausgewertetes Foto" hidden><p id="status" role="status"></p><button class="c" id="stopp" hidden>Abbrechen</button>
 <form id="zugangsform" hidden><label class="l" for="zugang">Zugangscode</label><div class="zeile"><input id="zugang" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="b p">Weiter</button></div></form>
 </div>
-<div class="wrap erg"><div id="zuletzt"></div><ul id="items"></ul>
+<div class="wrap erg"><div id="zuletzt"></div><section id="gewicht" hidden></section><ul id="items"></ul>
 <p class="info">Farben: Test Dez. 2026. Nur wo dieser fehlt, zählt der ältere Test. „Giftig“ ist eine Ergänzung für Hunde und steht nicht im Befund. Der Befund ist keine medizinische Diagnose. Fotoerkennung kann sich irren. Bei Beschwerden zum Tierarzt.</p></div>
 </main>
 <main id="liste" hidden><div class="wrap"><h1>Alle Testergebnisse</h1><label class="l" for="suche">Suchen</label><input id="suche" type="search" placeholder="Produkt oder Kategorie"><div class="zeile" id="filter"></div><p class="info" id="zahl"></p><div id="tab"></div></div></main>
@@ -34,4 +34,4 @@
 <p class="info">Nicht aufgenommen: Oregano, Majoran und Lorbeer (laut ASPCA für Hunde giftig, meist Magen-Darm-Reizung), Seealgenmehl (sehr viel Jod), Aubergine und Paprika (2026 nicht getestet) sowie grüne Einträge ohne brauchbare Nährwerte, etwa Zebra, Blättermagen, Soldatenfliege oder Birkenblatt.</p>
 <p class="info">Der Befund ist keine medizinische Diagnose. Lass einen Mangel vor einer größeren Futterumstellung oder vor Präparaten beim Tierarzt prüfen.</p></div></main>
 <nav><button data-tab="pruefen" aria-current="page">Prüfen</button><button data-tab="naehrstoffe">Nährstoffe</button><button data-tab="liste">Liste</button></nav>
-<script src="data.js"></script><script src="matcher.js"></script><script src="naehrwerte.js"></script><script src="naehrstoffe.js"></script><script src="auftrag.js"></script><script src="app.js"></script></body></html>
+<script src="data.js"></script><script src="matcher.js"></script><script src="naehrwerte.js"></script><script src="naehrstoffe.js"></script><script src="anteile.js"></script><script src="auftrag.js"></script><script src="app.js"></script></body></html>

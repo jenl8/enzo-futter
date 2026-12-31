@@ -4,6 +4,7 @@ Mobile Web-App: Lebensmittel oder Zutatenliste eintippen oder fotografieren und 
 
 ## Aufbau
 - `public/`: die App. `data.js` Testwerte, `matcher.js` Zuordnung und Urteil, `naehrwerte.js` und `naehrstoffe.js` Nährstoffseite, `auftrag.js` Anweisung an Claude, `app.js` Oberfläche
+- `public/anteile.js`: liest Prozentangaben und gewichtet die Messwerte nach Anteil. Rot bleibt rot, unabhängig von der Menge
 - `worker/`: Cloudflare Worker. Liefert die App aus und schickt Fotos an Claude, geschützt durch Zugangscode und Tageslimit
 - `scripts/`: erzeugt Daten aus Excel, Befund und Nährwertdatenbanken (USDA SR28, Ciqual 2025, BLS 4.0 des Max Rubner-Instituts, CC BY 4.0)
 

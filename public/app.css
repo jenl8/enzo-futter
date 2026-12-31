@@ -42,6 +42,8 @@ textarea{min-height:92px;resize:vertical}
 .q .z{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.q b{font-weight:700}.q .z span{font-weight:800;white-space:nowrap}
 .bar{height:10px;border-radius:5px;background:var(--soft);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gruen);border-radius:5px}
 .q small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}.q small.w{color:var(--ink);font-weight:600}
+#gewicht{background:var(--soft);border-radius:18px;padding:18px;margin-bottom:8px}#gewicht .g{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0 2px}#gewicht .q{border-color:var(--line)}#gewicht .bar{background:var(--line)}
+.bar i.rot{background:var(--rot)}.bar i.gelb{background:var(--gelb)}
 #nmehr{margin-top:14px}
 #zugangsform{margin-top:14px}#zugangsform .zeile{margin-top:0;flex-wrap:nowrap}
 .kat{padding-top:26px}

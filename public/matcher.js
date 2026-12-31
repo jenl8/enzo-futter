@@ -81,12 +81,12 @@ const MEHRFACH = {
 };
 // Sammelbegriffe: nicht entscheidbar, was konkret enthalten ist
 const SAMMEL = {
-  "gefluegel": ["Huhn", "Pute", "Ente", "Gans"], "leber": ["Leber (Huhn)", "Leber (Rind)", "Leber (Schwein)"], "herz,herzen": ["Herz (Huhn)", "Herz (Rind)"],
+  "gefluegel": ["Huhn", "Pute", "Ente", "Gans"], "leber,lebern": ["Leber (Huhn)", "Leber (Rind)", "Leber (Schwein)"], "herz,herzen": ["Herz (Huhn)", "Herz (Rind)"],
   "getreide,getreidenebenerzeugnisse": ["Weizen", "Reis", "Mais", "Roggen", "Gerste", "Hafer"], "wild": ["Hirsch", "Reh", "Wildschwein", "Hase"],
   "fisch,fische,fischnebenerzeugnisse,weissfisch,meeresfisch": ["Lachs", "Hering", "Kabeljau", "Seelachs"], "fischoel": ["Lachsöl", "Makrelenöl", "Krillöl"],
   "pflanzenoel,pflanzliche oele,pflanzliches oel,oele,oel": ["Sonnenblumenöl", "Rapsöl", "Sojaöl", "Leinöl"], "algen,alge": ["Seealgenmehl", "Spirulina", "Chlorella"],
   "fleisch,tierische nebenerzeugnisse,nebenerzeugnisse,innereien,fette,tierische fette,wurst": ["Huhn", "Rind", "Schwein", "Lamm"], "melone,melonen": ["Honigmelone", "Wassermelone"],
-  "kohl": ["Blumenkohl", "Brokkoli", "Chinakohl"], "salat": ["Kopfsalat", "Feldsalat", "Endiviensalat", "Rucola"], "bohne,bohnen": ["Grüne Bohne", "Ackerbohne"],
+  "magen,maegen,haelse,lunge,lungen,niere,nieren": [], "kohl": ["Blumenkohl", "Brokkoli", "Chinakohl"], "salat": ["Kopfsalat", "Feldsalat", "Endiviensalat", "Rucola"], "bohne,bohnen": ["Grüne Bohne", "Ackerbohne"],
   "obst,fruechte,beeren": [], "gemuese": [], "kraeuter,gewuerze": [], "nuesse": [], "pflanzliche nebenerzeugnisse,pflanzliche eiweissextrakte,mineralstoffe,vitamine,spurenelemente,zusatzstoffe,aroma,aromen,farbstoffe,konservierungsstoffe,antioxidantien,hefe,hefen": []
 };
 // Ähnliche Einträge mit anderer Farbe: Hinweis statt stiller Entscheidung

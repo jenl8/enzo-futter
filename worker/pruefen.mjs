@@ -6,8 +6,8 @@ export const SCHEMA = {
     eintraege: {
       type: "array",
       items: {
-        type: "object", additionalProperties: false, required: ["text", "ids", "vermutet"],
-        properties: { text: { type: "string" }, ids: { type: "array", items: { type: "integer" } }, vermutet: { type: "boolean" } },
+        type: "object", additionalProperties: false, required: ["text", "ids", "anteil", "vermutet"],
+        properties: { text: { type: "string" }, ids: { type: "array", items: { type: "integer" } }, anteil: { anyOf: [{ type: "number" }, { type: "null" }] }, vermutet: { type: "boolean" } },
       },
     },
   },

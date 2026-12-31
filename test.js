@@ -1,6 +1,6 @@
 // node test.js
 const fs = require("fs"), vm = require("vm");
-const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + "/public/data.js") + "\n" + fs.readFileSync(__dirname + "/public/matcher.js") + fs.readFileSync(__dirname + "/public/naehrwerte.js") + "\n" + fs.readFileSync(__dirname + "/public/naehrstoffe.js") + ";this.NW=NAEHRWERTE;this.MA=MAENGEL;this.QU=quellen;this.VI=vielseitig;this.HI=HINWEIS;this.EH=EINHEIT;this.A=analysiere;this.U=urteil;this.E=EINTRAEGE;this.V=vorschlaege;this.ALIAS=ALIAS;this.N=nachName;this.WORT=WORT;this.VW=VERWANDT;this.SA=SAMMEL", c);
+const c = vm.createContext({}); vm.runInContext(fs.readFileSync(__dirname + "/public/data.js") + "\n" + fs.readFileSync(__dirname + "/public/matcher.js") + fs.readFileSync(__dirname + "/public/naehrwerte.js") + "\n" + fs.readFileSync(__dirname + "/public/naehrstoffe.js") + fs.readFileSync(__dirname + "/public/anteile.js") + ";this.Z=zutaten;this.G=gewichtet;this.NW=NAEHRWERTE;this.MA=MAENGEL;this.QU=quellen;this.VI=vielseitig;this.HI=HINWEIS;this.EH=EINHEIT;this.A=analysiere;this.U=urteil;this.E=EINTRAEGE;this.V=vorschlaege;this.ALIAS=ALIAS;this.N=nachName;this.WORT=WORT;this.VW=VERWANDT;this.SA=SAMMEL", c);
 const show = s => c.A(s).map(i => i.ids.length ? i.ids.map(x => c.E[x].name).join("&") : (i.vage ? "~" : "?") + i.text).join("|");
 let bad = 0;
 const T = (s, u, w) => { const g = show(s), v = c.U(c.A(s)); if (v !== u || (w !== undefined && g !== w)) { bad++; console.log("FEHLER", JSON.stringify(s), "->", v, g, "erwartet", u, w ?? ""); } };
@@ -26,4 +26,10 @@ for (const f in c.NW) { const e = c.E[c.N.get(f)]; if (!e || e.neu !== "grün" |
 for (const f in c.HI) if (!c.NW[f]) { bad++; console.log("Hinweis ohne Lebensmittel:", f); }
 for (const m of c.MA) if (!c.EH[m.name] || !c.QU(m.name).length) { bad++; console.log("Mangel ohne Quellen:", m.name); }
 console.log(c.MA.length + " Mängel;", c.VI().slice(0, 9).map(x => x.f + " " + x.es.length).join(", "));
+const GT = (s, soll) => { const z = c.Z(s), g = c.G(z), ist = g && g.mit.map(x => x.e.name + " " + +x.anteil.toFixed(2)).join("|") + " =" + g.wert.toFixed(2); if (ist !== soll) { bad++; console.log("GEWICHT", s, "->", ist, "erwartet", soll); } };
+GT("Huhn 50%, Lachs 50%", "Huhn 50|Lachs 50 =4.00"); GT("50 % Lachs, Karotte (0,5 %)", "Lachs 50|Karotte 0.5 =1.09"); GT("Lachs, Huhn", null); GT("Lachs 90%, Schokolade 1%", null);
+GT("Fleisch 60 % (Lachs 40 %, Karotte 20 %), Reis 10%", "Karotte 20|Reis 10|Lachs 40 =4.71"); GT("Fleisch 60 % (Lachs 50 %, Karotte 50 %)", "Karotte 30|Lachs 30 =5.50"); GT("Lachs 80%, Karotte 70%", null); GT("Rohprotein 10 %, Feuchte 78 %", null);
+GT("Huhn (aus Herzen) 14 %", "Herz (Huhn) 14 =10.00");
+const DOSE = "Ente (aus Fleisch, Herzen) 39 %, Forelle 15 %, Huhn (aus Mägen, Lebern) 14 %, Kartoffeln 3 %, Kohlrabi 2 %, Mineralstoffe 0,9 %, Lachsöl 0,5 %";
+{ const z = c.Z(DOSE), g = c.G(z); console.log("Dose:", c.U(z), g.wert.toFixed(2), g.summe, g.mit.map(x => x.e.name + " " + x.anteil + "%×" + x.e.wert + "=" + x.beitrag.toFixed(0) + "%").join(", "), "| offen:", g.ohne.map(x => x.i.text + " " + x.i.anteil).join(", ")); }
 console.log(bad ? bad + " Fehler" : "alles ok"); process.exitCode = bad ? 1 : 0;
